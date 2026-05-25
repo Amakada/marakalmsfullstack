@@ -1,0 +1,275 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+
+        .home-page-container {
+            min-height: 100vh;
+            background-color: #f8fafc; /* light-gray-50 */
+            font-family: 'Inter', sans-serif;
+            color: #333;
+            padding: 2rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        @media (min-width: 640px) { /* sm */
+            .home-page-container {
+                padding: 3rem 2rem;
+            }
+        }
+
+        .home-content-wrapper {
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        .home-main-heading {
+            font-size: 2.8rem; /* larger heading */
+            font-weight: 800; /* font-extrabold */
+            color: #1a202c; /* gray-900 */
+            margin-bottom: 1rem;
+        }
+
+        @media (min-width: 768px) { /* md */
+            .home-main-heading {
+                font-size: 4rem; /* md:text-5xl */
+            }
+        }
+
+        .home-sub-heading {
+            font-size: 1.25rem; /* text-xl */
+            color: #4a5568; /* gray-700 */
+            line-height: 1.6;
+            margin-bottom: 3rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem; /* gap-8 */
+            margin-bottom: 3rem;
+        }
+
+        @media (min-width: 640px) { /* sm */
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) { /* lg */
+            .features-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .feature-card {
+            background-color: #ffffff;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            border-bottom: 5px solid #6366f1; /* Accent border */
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .feature-icon {
+            font-size: 3.5rem; /* Large emoji icon */
+            margin-bottom: 1rem;
+        }
+
+        .feature-title {
+            font-size: 1.5rem; /* text-xl */
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 0.75rem;
+        }
+
+        .feature-description {
+            font-size: 0.95rem; /* text-base slightly smaller */
+            color: #4a5568;
+            line-height: 1.5;
+        }
+
+        .call-to-action-button {
+            background-color: #6366f1; /* indigo-500 */
+            color: #ffffff;
+            font-weight: 700;
+            padding: 1rem 2.5rem;
+            border-radius: 0.5rem;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            margin-top: 3rem; /* Add some space above the button */
+        }
+
+        .call-to-action-button:hover {
+            background-color: #4f46e5; /* indigo-600 */
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Styles for the new Featured Courses Section */
+        .featured-courses-section {
+            margin-top: 4rem; /* Spacing from the above section */
+            margin-bottom: 3rem; /* Spacing before the CTA button */
+            width: 100%;
+            max-width: 1000px;
+        }
+
+        .featured-courses-heading {
+            font-size: 2.25rem; /* text-3xl */
+            font-weight: 800; /* font-extrabold */
+            color: #1a202c; /* gray-900 */
+            margin-bottom: 2rem; /* mb-8 */
+            text-align: center;
+        }
+
+        @media (min-width: 768px) { /* md */
+            .featured-courses-heading {
+                font-size: 3rem; /* md:text-4xl */
+            }
+        }
+
+        .featured-courses-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem; /* gap-6 */
+        }
+
+        @media (min-width: 640px) { /* sm */
+            .featured-courses-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) { /* lg */
+            .featured-courses-grid {
+                grid-template-columns: repeat(4, 1fr); /* 4 columns for large screens */
+            }
+        }
+
+        .course-card {
+            background-color: #ffffff;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            padding: 1.5rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            border-top: 5px solid #6366f1; /* Accent border */
+            height: 100%; /* Ensure cards are same height if content varies */
+            justify-content: space-between;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .course-icon {
+            font-size: 2.5rem; /* Slightly smaller icon for these cards */
+            margin-bottom: 0.75rem;
+        }
+
+        .course-title {
+            font-size: 1.25rem; /* text-xl */
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+        }
+
+        .course-description {
+            font-size: 0.9rem; /* text-sm */
+            color: #4a5568;
+            line-height: 1.4;
+            margin-bottom: 1rem;
+            flex-grow: 1; /* Allows description to take up available space */
+        }
+
+        .course-button {
+            background-color: #6366f1;
+            color: #ffffff;
+            font-weight: 600;
+            padding: 0.6rem 1.2rem;
+            border-radius: 0.4rem;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .course-button:hover {
+            background-color: #4f46e5;
+            transform: translateY(-1px);
+        }
+
+
+        /* Animation Keyframes */
+        @keyframes fade-in {
+            0% { opacity: 0; }
+            10% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { opacity: 1; }
+        }
+        .animate-fade-in {
+            animation: fade-in 5s ease-out infinite;
+        }
+
+        @keyframes slide-in-down {
+            0% { transform: translateY(-50px); opacity: 0; }
+            10% { transform: translateY(0); opacity: 1; }
+            80% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+        .animate-slide-in-down {
+            animation: slide-in-down 5s ease-out infinite;
+        }
+
+        @keyframes fade-in-up {
+            0% { transform: translateY(20px); opacity: 0; }
+            10% { transform: translateY(0); opacity: 1; }
+            80% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+        .animate-fade-in-up {
+            animation: fade-in-up 5s ease-out infinite;
+        }
+
+        @keyframes bounce-in {
+            0% { transform: scale(0.3); opacity: 0; }
+            10% { transform: scale(1.05); opacity: 1; }
+            20% { transform: scale(0.9); }
+            80% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+        .animate-bounce-in {
+            animation: bounce-in 5s ease-out infinite;
+        }
+
+        /* Animation delays */
+        .animation-delay-200 { animation-delay: 0.2s; }
+        .animation-delay-400 { animation-delay: 0.4s; }
+        .animation-delay-600 { animation-delay: 0.6s; }
+        .animation-delay-800 { animation-delay: 0.8s; }
+        .animation-delay-1000 { animation-delay: 1s; }
+        .animation-delay-1100 { animation-delay: 1.1s; }
+        .animation-delay-1200 { animation-delay: 1.2s; }
+        .animation-delay-1300 { animation-delay: 1.3s; }
+        .animation-delay-1400 { animation-delay: 1.4s; }
+        .animation-delay-1500 { animation-delay: 1.5s; }
+        .animation-delay-1600 { animation-delay: 1.6s; }
+        .animation-delay-1700 { animation-delay: 1.7s; }
+        .animation-delay-1800 { animation-delay: 1.8s; }
+
+
+        .opacity-0 { opacity: 0; } /* For elements before animation starts */

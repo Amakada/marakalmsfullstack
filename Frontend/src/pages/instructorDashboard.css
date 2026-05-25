@@ -1,0 +1,561 @@
+/* adminDashboard.css */
+
+/* Custom Properties (CSS Variables) for easy theming */
+:root {
+    --primary-color: #1a73e8; /* Google Blue, professional and clean */
+    --primary-dark: #1764cc;
+    --secondary-color: #607d8b; /* Blue-grey for subtle elements */
+    --background-light: #f5f7fa; /* Light background for the dashboard */
+    --background-card: #ffffff;
+    --text-color-dark: #212121; /* Dark text for readability */
+    --text-color-light: #424242; /* Slightly lighter text */
+    --border-color: #e0e0e0; /* Light grey border */
+    --success-color: #4caf50; /* Green for success */
+    --error-color: #f44336; /* Red for errors */
+    --warning-color: #ff9800; /* Orange for warnings/confirmations */
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+    --border-radius-sm: 4px;
+    --border-radius-md: 8px;
+    --box-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+    --box-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Base Styles */
+body {
+    font-family: 'Inter', 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--background-light);
+    color: var(--text-color-light);
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text-color-dark);
+    margin-top: 0;
+    margin-bottom: var(--spacing-md);
+    font-weight: 600;
+}
+
+button {
+    cursor: pointer;
+    background-color: var(--primary-color);
+    color: #fff;
+    border: none;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: var(--border-radius-sm);
+    transition: background-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+    font-size: 0.9rem;
+    font-weight: 500;
+    box-shadow: var(--box-shadow-sm);
+}
+
+button:hover:not(:disabled) {
+    background-color: var(--primary-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+button:active:not(:disabled) {
+    transform: translateY(0);
+    box-shadow: var(--box-shadow-sm);
+}
+
+button:disabled {
+    background-color: var(--secondary-color);
+    cursor: not-allowed;
+    opacity: 0.6;
+    box-shadow: none;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+textarea,
+select {
+    width: 100%;
+    padding: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-sm);
+    box-sizing: border-box;
+    font-size: 1rem;
+    color: var(--text-color-dark);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.2); /* Focus ring */
+}
+
+/* Layout */
+.dashboard-layout {
+    display: flex;
+    min-height: 100vh;
+    background-color: var(--background-light);
+}
+
+/* Sidebar */
+.dashboard-sidebar {
+    width: 260px;
+    background-color: var(--background-card);
+    padding: var(--spacing-xl);
+    border-right: 1px solid var(--border-color);
+    box-shadow: var(--box-shadow-sm);
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.sidebar-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: var(--spacing-xl);
+    text-align: center;
+    padding-bottom: var(--spacing-md);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.dashboard-sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.dashboard-sidebar li {
+    margin-bottom: var(--spacing-sm);
+}
+
+.dashboard-sidebar button {
+    background-color: transparent;
+    color: var(--text-color-light);
+    width: 100%;
+    text-align: left;
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius-sm);
+    font-size: 1rem;
+    transition: background-color 0.2s ease, color 0.2s ease, font-weight 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    box-shadow: none;
+}
+
+.dashboard-sidebar button:hover {
+    background-color: var(--primary-color);
+    color: #fff;
+    transform: none;
+}
+
+.dashboard-sidebar button.active {
+    background-color: var(--primary-color);
+    color: #fff;
+    font-weight: 600;
+    box-shadow: var(--box-shadow-sm);
+}
+
+/* Main Content */
+.dashboard-main {
+    flex-grow: 1;
+    padding: var(--spacing-xl);
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Center the container */
+}
+
+.dashboard-container {
+    max-width: 1200px;
+    width: 100%;
+}
+
+.dashboard-header {
+    margin-bottom: var(--spacing-xl);
+    padding-bottom: var(--spacing-md);
+    border-bottom: 1px solid var(--border-color);
+    text-align: center; /* Center content */
+}
+
+.dashboard-header h1 {
+    font-size: 2.5rem;
+    margin-bottom: var(--spacing-sm);
+    color: var(--primary-color);
+}
+
+.dashboard-header p {
+    font-size: 1.15rem;
+    color: var(--secondary-color);
+    margin: 0;
+}
+
+/* Cards Container */
+.dashboard-cards {
+    display: grid;
+    gap: var(--spacing-xl);
+    grid-template-columns: 1fr; /* Default to single column */
+}
+
+.dashboard-card {
+    background-color: var(--background-card);
+    padding: var(--spacing-xl);
+    border-radius: var(--border-radius-md);
+    box-shadow: var(--box-shadow-md);
+    border: 1px solid var(--border-color);
+}
+
+.dashboard-card h2 {
+    font-size: 2rem;
+    margin-bottom: var(--spacing-lg);
+    color: var(--primary-dark);
+    text-align: center;
+}
+
+.dashboard-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.dashboard-card li {
+    padding: var(--spacing-md) 0;
+    border-bottom: 1px dashed var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.dashboard-card li:last-child {
+    border-bottom: none;
+}
+
+/* Add User Form */
+.add-user-form,
+.add-course-form {
+    margin-top: var(--spacing-xl);
+    margin-bottom: var(--spacing-xl);
+    padding: var(--spacing-lg);
+    background-color: var(--background-card);
+    border-radius: var(--border-radius-md);
+    box-shadow: var(--box-shadow-sm);
+    border: 1px solid var(--border-color);
+}
+
+.add-user-form h3,
+.add-course-form h3 {
+    font-size: 1.5rem;
+    margin-bottom: var(--spacing-lg);
+    color: var(--text-color-dark);
+    text-align: center;
+}
+
+.add-user-form button,
+.add-course-form button {
+    width: auto;
+    margin-top: var(--spacing-md);
+}
+
+/* Messages */
+.message {
+    padding: var(--spacing-sm);
+    border-radius: var(--border-radius-sm);
+    margin-top: var(--spacing-md);
+    font-weight: 500;
+    text-align: center;
+}
+
+.message.success {
+    background-color: #e8f5e9; /* Light green */
+    color: var(--success-color);
+    border: 1px solid var(--success-color);
+}
+
+.message.error {
+    background-color: #ffebee; /* Light red */
+    color: var(--error-color);
+    border: 1px solid var(--error-color);
+}
+
+.message.info {
+    background-color: #e3f2fd; /* Light blue */
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+}
+
+/* Course Cards Grid */
+.course-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); /* Responsive grid */
+    gap: var(--spacing-xl);
+    margin-top: var(--spacing-lg);
+}
+
+.course-card {
+    background-color: var(--background-card);
+    padding: var(--spacing-lg);
+    border-radius: var(--border-radius-md);
+    box-shadow: var(--box-shadow-sm);
+    border: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Push buttons to bottom if content varies */
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.course-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--box-shadow-md);
+}
+
+.course-card h3 {
+    font-size: 1.4rem;
+    margin-bottom: var(--spacing-sm);
+    color: var(--primary-dark);
+}
+
+.course-card p {
+    font-size: 0.95rem;
+    margin-bottom: var(--spacing-md);
+    flex-grow: 1; /* Allow description to take space */
+}
+
+.course-card small {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--secondary-color);
+    margin-bottom: var(--spacing-md);
+}
+
+.course-card-actions {
+    display: flex;
+    flex-wrap: wrap; /* Allow buttons to wrap */
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing-md); /* Space above buttons */
+}
+
+.course-card-actions button {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    font-size: 0.8rem;
+    box-shadow: none; /* Remove shadow for smaller buttons */
+}
+
+.course-card-actions button.delete-btn {
+    background-color: var(--error-color);
+}
+
+.course-card-actions button.delete-btn:hover {
+    background-color: #d32f2f; /* Darker red */
+}
+
+/* Delete Confirmation */
+.delete-confirm-span {
+    margin-left: var(--spacing-md);
+    font-size: 0.9rem;
+    color: var(--text-color-dark);
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.delete-confirm-span button {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    font-size: 0.8rem;
+}
+
+.delete-confirm-span button:first-of-type { /* Yes button */
+    background-color: var(--error-color);
+}
+
+.delete-confirm-span button:first-of-type:hover {
+    background-color: #d32f2f;
+}
+
+.delete-confirm-span button:last-of-type { /* No button */
+    background-color: var(--secondary-color);
+}
+
+.delete-confirm-span button:last-of-type:hover {
+    background-color: #546e7a; /* Darker grey */
+}
+
+/* Edit Modal */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background-color: var(--background-card);
+    padding: var(--spacing-xl);
+    border-radius: var(--border-radius-md);
+    min-width: 450px;
+    max-width: 90%;
+    box-shadow: var(--box-shadow-md);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.modal-content h3 {
+    font-size: 1.6rem;
+    margin-bottom: var(--spacing-md);
+    color: var(--primary-color);
+    text-align: center;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-md);
+}
+
+.modal-actions button.cancel-btn {
+    background-color: var(--secondary-color);
+}
+
+.modal-actions button.cancel-btn:hover {
+    background-color: #546e7a;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .dashboard-layout {
+        flex-direction: column;
+    }
+
+    .dashboard-sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+        padding: var(--spacing-md);
+        box-shadow: none;
+    }
+
+    .sidebar-title {
+        margin-bottom: var(--spacing-md);
+        text-align: left;
+        border-bottom: none;
+    }
+
+    .dashboard-sidebar ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--spacing-sm);
+        justify-content: center;
+    }
+
+    .dashboard-sidebar li {
+        margin-bottom: 0;
+    }
+
+    .dashboard-sidebar button {
+        padding: var(--spacing-sm) var(--spacing-lg);
+        font-size: 0.9rem;
+        text-align: center;
+    }
+
+    .dashboard-main {
+        padding: var(--spacing-lg);
+    }
+
+    .dashboard-header h1 {
+        font-size: 2rem;
+    }
+
+    .dashboard-header p {
+        font-size: 1rem;
+    }
+
+    .dashboard-card h2 {
+        font-size: 1.8rem;
+    }
+
+    .course-cards-grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); /* Adjust for smaller screens */
+    }
+
+    .modal-content {
+        min-width: unset;
+        width: 95%;
+        padding: var(--spacing-md);
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-sidebar ul {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .dashboard-sidebar button {
+        text-align: left;
+    }
+
+    .dashboard-header h1 {
+        font-size: 1.8rem;
+    }
+
+    .dashboard-header p {
+        font-size: 0.95rem;
+    }
+
+    .dashboard-card {
+        padding: var(--spacing-md);
+    }
+
+    .dashboard-card h2 {
+        font-size: 1.5rem;
+    }
+
+    .course-cards-grid {
+        grid-template-columns: 1fr; /* Single column for very small screens */
+    }
+
+    .course-card-actions {
+        flex-direction: column; /* Stack buttons vertically */
+        gap: var(--spacing-xs);
+    }
+
+    .course-card-actions button {
+        width: 100%; /* Full width buttons */
+    }
+
+    .delete-confirm-span {
+        flex-direction: column;
+        align-items: flex-end;
+        gap: var(--spacing-xs);
+        margin-left: 0;
+        margin-top: var(--spacing-sm);
+    }
+
+    .delete-confirm-span button {
+        width: 100%;
+    }
+}
